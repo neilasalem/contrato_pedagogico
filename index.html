@@ -1,0 +1,1390 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#082b59" />
+  <title>Contrato Pedagógico — Modelo para Professores</title>
+  <meta name="description" content="Modelo profissional e personalizável de contrato pedagógico para uso docente." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif']
+          },
+          colors: {
+            ink: '#082b59',
+            accent: '#089aa8',
+            brand: {
+              navy: '#082b59',
+              blue: '#0b67a6',
+              cyan: '#1599bd',
+              teal: '#0aa6a6',
+              mint: '#55b7a7',
+              ice: '#eef8fc',
+              line: '#cfe8f2'
+            }
+          },
+          boxShadow: {
+            soft: '0 8px 30px rgba(15, 23, 42, .06)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; }
+    ::selection { background: #dbeafe; color: #172554; }
+
+    .focus-ring:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible,
+    button:focus-visible {
+      outline: 3px solid rgba(10, 166, 166, .24);
+      outline-offset: 2px;
+    }
+
+    .check-row:has(input:checked) {
+      border-color: #9ddde2;
+      background: #f0fbfc;
+    }
+
+    input[type="checkbox"] {
+      accent-color: #0aa6a6;
+    }
+
+
+    /* Identidade visual — Formação Docente */
+    .brand-header {
+      background:
+        linear-gradient(115deg, rgba(8,43,89,.98) 0%, rgba(11,103,166,.98) 42%, rgba(10,166,166,.94) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .brand-header::before,
+    .brand-header::after {
+      content: "";
+      position: absolute;
+      inset: auto;
+      pointer-events: none;
+      opacity: .22;
+      transform: rotate(-42deg);
+      border-radius: 999px;
+    }
+    .brand-header::before {
+      width: 280px;
+      height: 56px;
+      background: rgba(255,255,255,.55);
+      top: -18px;
+      left: -92px;
+    }
+    .brand-header::after {
+      width: 360px;
+      height: 64px;
+      background: rgba(89,215,224,.55);
+      right: -145px;
+      bottom: -24px;
+    }
+    .brand-soft-bg {
+      background:
+        radial-gradient(circle at 0% 0%, rgba(21,153,189,.09), transparent 27%),
+        radial-gradient(circle at 100% 100%, rgba(10,166,166,.08), transparent 24%),
+        #f8fbfd;
+    }
+    .brand-rule {
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0b67a6 0%, #0aa6a6 58%, #55b7a7 100%);
+    }
+    .brand-card-accent {
+      border-top: 3px solid #0aa6a6;
+    }
+    .wizard-progress {
+      scroll-margin-top: 6.5rem;
+    }
+    .wizard-progress-fill {
+      transition: width .35s ease;
+    }
+    @keyframes wizard-step-enter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media screen {
+      .wizard-step { display: none; }
+      .wizard-step.is-active {
+        display: block;
+        animation: wizard-step-enter .24s ease-out;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wizard-step.is-active { animation: none; }
+      .wizard-progress-fill { transition: none; }
+    }
+    .print-only { display: none; }
+
+    @media print {
+      @page { size: A4; margin: 12mm; }
+
+      .brand-header {
+        background: #082b59 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .brand-rule {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      html { background: white !important; }
+      body {
+        background: white !important;
+        color: #111827 !important;
+        font-size: 10.5pt;
+      }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .print-card {
+        box-shadow: none !important;
+        border-color: #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      .print-break-before { break-before: page; }
+      .print-break-inside-avoid { break-inside: avoid; }
+      main { max-width: none !important; padding: 0 !important; }
+      section { margin-top: 10px !important; }
+      .screen-bg { background: white !important; }
+      input, textarea, select {
+        border-color: #cbd5e1 !important;
+        background: white !important;
+      }
+      .sticky { position: static !important; }
+    }
+  </style>
+</head>
+
+<body class="screen-bg brand-soft-bg text-slate-800 antialiased">
+  <!-- Cabeçalho institucional -->
+  <header class="no-print sticky top-0 z-40 border-b border-brand-line bg-white/95 backdrop-blur">
+    <div class="brand-header">
+      <div class="relative mx-auto flex max-w-6xl items-center justify-between gap-5 px-4 py-3 sm:px-6">
+        <div class="flex min-w-0 items-center gap-3">
+          <div class="hidden h-14 w-14 shrink-0 overflow-hidden sm:block">
+            <img src="formacao-docente.png" alt="Formação Docente — Gestão de Sala de Aula" class="h-full w-full object-cover object-top">
+          </div>
+          <div class="min-w-0 text-white">
+            <p class="truncate text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan-100">Formação Docente</p>
+            <p class="truncate text-sm font-semibold sm:text-base">Modelo de Contrato Pedagógico</p>
+            <p class="mt-0.5 text-xs text-cyan-100">PEC MULTIPLICA Neila Ap. Salem de Macedo</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="contractsBtn" type="button" disabled
+            class="hidden focus-ring inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-3 py-2 text-sm font-medium text-white transition hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-50">
+            <i data-lucide="folder-open" class="h-4 w-4"></i>
+            <span class="hidden sm:inline">Meus contratos</span>
+          </button>
+          <button id="resetBtn" type="button"
+            class="focus-ring inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-3 py-2 text-sm font-medium text-white transition hover:bg-white/20">
+            <i data-lucide="rotate-ccw" class="h-4 w-4"></i>
+            <span class="hidden sm:inline">Limpar</span>
+          </button>
+          <button id="printBtn" type="button"
+            class="focus-ring inline-flex items-center gap-2 rounded-lg bg-white px-3.5 py-2 text-sm font-semibold text-brand-navy shadow-sm transition hover:bg-cyan-50">
+            <i data-lucide="printer" class="h-4 w-4"></i>
+            <span>Imprimir / PDF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
+    <!-- Progresso do preenchimento -->
+    <div id="wizardProgress" class="wizard-progress no-print mb-5 rounded-2xl border border-brand-line bg-white p-4 shadow-soft sm:p-5">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p id="wizardStepIndicator" class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-blue">Etapa 1 de 6</p>
+          <h2 id="wizardStepTitle" class="mt-1 text-lg font-semibold text-slate-950" tabindex="-1">Identificação</h2>
+        </div>
+        <div class="sm:text-right" aria-live="polite">
+          <p id="wizardPercent" class="text-sm font-semibold text-brand-navy">17% do percurso</p>
+          <p id="wizardRemaining" class="mt-0.5 text-xs text-slate-500">Faltam 5 etapas</p>
+        </div>
+      </div>
+      <div id="wizardProgressBar" class="mt-4 h-2.5 overflow-hidden rounded-full bg-slate-200"
+        role="progressbar" aria-label="Progresso do preenchimento" aria-valuemin="0" aria-valuemax="100" aria-valuenow="17">
+        <div id="wizardProgressFill" class="wizard-progress-fill h-full rounded-full bg-gradient-to-r from-brand-blue via-brand-cyan to-brand-teal" style="width: 17%"></div>
+      </div>
+    </div>
+
+    <div class="wizard-step is-active" data-step-title="Identificação" aria-hidden="false">
+    <!-- Cabeçalho -->
+    <section class="print-card overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft">
+      <div class="grid gap-0 lg:grid-cols-[1fr_360px]">
+        <div class="p-6 sm:p-8">
+          <div class="flex items-start gap-4">
+            <label for="logoInput"
+              class="no-print group grid h-16 w-16 shrink-0 cursor-pointer place-items-center rounded-xl bg-slate-50 text-slate-400 transition hover:bg-slate-100"
+              title="Adicionar logotipo da escola">
+              <img id="logoPreview" class="hidden h-full w-full rounded-xl object-contain p-1" alt="Logotipo da instituição" />
+              <i id="logoIcon" data-lucide="image-plus" class="h-5 w-5"></i>
+              <input id="logoInput" class="sr-only" type="file" accept="image/*" />
+            </label>
+
+            <img id="logoPrint" class="print-only h-16 w-16 shrink-0 rounded-xl object-contain" alt="" />
+
+            <div class="min-w-0">
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Acordo de convivência e aprendizagem</p>
+              <h1 class="mt-2 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">Contrato Pedagógico</h1>
+              <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
+                Um acordo construído para tornar expectativas claras, fortalecer a corresponsabilidade e criar condições para uma aprendizagem segura, participativa e significativa.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-6 grid gap-3 sm:grid-cols-3">
+            <div class="rounded-xl border border-slate-200 p-4">
+              <i data-lucide="target" class="h-5 w-5 text-brand-teal"></i>
+              <p class="mt-3 text-sm font-semibold text-slate-900">Clareza</p>
+              <p class="mt-1 text-xs leading-5 text-slate-500">Objetivos, critérios e combinados compreensíveis.</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 p-4">
+              <i data-lucide="users" class="h-5 w-5 text-brand-teal"></i>
+              <p class="mt-3 text-sm font-semibold text-slate-900">Corresponsabilidade</p>
+              <p class="mt-1 text-xs leading-5 text-slate-500">Professor e estudantes compartilham responsabilidades.</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 p-4">
+              <i data-lucide="refresh-cw" class="h-5 w-5 text-brand-teal"></i>
+              <p class="mt-3 text-sm font-semibold text-slate-900">Revisão</p>
+              <p class="mt-1 text-xs leading-5 text-slate-500">O acordo pode ser revisto quando a turma precisar.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Identificação -->
+        <aside class="border-t border-slate-200 bg-slate-50/70 p-6 lg:border-l lg:border-t-0">
+          <div class="mb-4 flex items-center gap-2">
+            <i data-lucide="badge-info" class="h-5 w-5 text-brand-blue"></i>
+            <h2 class="text-sm font-semibold text-slate-900">Identificação</h2>
+          </div>
+
+          <div class="space-y-3">
+            <label class="block">
+              <span class="text-xs font-medium text-slate-600">Instituição de ensino</span>
+              <input data-save id="school" type="text" placeholder="Nome da escola"
+                class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400" />
+            </label>
+            <label class="block">
+              <span class="text-xs font-medium text-slate-600">Professor(a)</span>
+              <input data-save id="teacher" type="text" placeholder="Nome do(a) professor(a)"
+                class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm" />
+            </label>
+            <label class="block">
+              <span class="text-xs font-medium text-slate-600">Componente curricular / área</span>
+              <input data-save id="subject" type="text" placeholder="Ex.: Matemática, Ciências, Língua Portuguesa..."
+                class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm" />
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="block">
+                <span class="text-xs font-medium text-slate-600">Turma</span>
+                <input data-save id="classroom" type="text" placeholder="Ex.: 1º A"
+                  class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm" />
+              </label>
+              <label class="block">
+                <span class="text-xs font-medium text-slate-600">Ano letivo</span>
+                <input data-save id="year" type="text"
+                  class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm" />
+              </label>
+            </div>
+            <label class="block">
+              <span class="text-xs font-medium text-slate-600">Etapa / modalidade</span>
+              <input data-save id="stage" type="text" placeholder="Ex.: Ensino Fundamental — Anos Finais"
+                class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm" />
+            </label>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Como usar -->
+    <section class="no-print mt-5 rounded-xl border border-brand-line bg-brand-ice px-4 py-3.5">
+      <div class="flex gap-3">
+        <i data-lucide="circle-help" class="mt-0.5 h-5 w-5 shrink-0 text-brand-blue"></i>
+        <div>
+          <p class="text-sm font-semibold text-brand-navy">Como usar este modelo</p>
+          <p class="mt-1 text-sm leading-6 text-slate-600">
+            Marque apenas os combinados que fazem sentido para a turma. Ajuste textos, pesos e observações. O preenchimento fica salvo neste navegador.
+          </p>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <div class="wizard-step" data-step-title="Compromissos" aria-hidden="true">
+    <!-- Compromissos -->
+    <section class="grid gap-5 lg:grid-cols-2">
+      <article class="print-card brand-card-accent rounded-2xl border border-slate-200 bg-white p-5 shadow-soft sm:p-6">
+        <div class="mb-5 flex items-start gap-3">
+          <div class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-slate-100">
+            <i data-lucide="graduation-cap" class="h-5 w-5 text-brand-teal"></i>
+          </div>
+          <div>
+            <h2 class="font-semibold text-slate-950">Compromissos dos estudantes</h2>
+            <p class="mt-1 text-sm text-slate-500">Atitudes que favorecem autonomia, participação e aprendizagem.</p>
+            <p class="no-print mt-1 text-xs text-slate-400">Edite, exclua ou adicione opções conforme a turma.</p>
+          </div>
+        </div>
+
+        <div class="space-y-2" id="studentCommitments"></div>
+        <div class="no-print mt-3 flex justify-end">
+          <button type="button" data-add-commitment="students"
+            class="focus-ring inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+            <i data-lucide="plus" class="h-4 w-4"></i>
+            Adicionar opção
+          </button>
+        </div>
+      </article>
+
+      <article class="print-card brand-card-accent rounded-2xl border border-slate-200 bg-white p-5 shadow-soft sm:p-6">
+        <div class="mb-5 flex items-start gap-3">
+          <div class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-slate-100">
+            <i data-lucide="presentation" class="h-5 w-5 text-brand-teal"></i>
+          </div>
+          <div>
+            <h2 class="font-semibold text-slate-950">Compromissos do(a) professor(a)</h2>
+            <p class="mt-1 text-sm text-slate-500">Práticas de mediação, avaliação e acompanhamento da aprendizagem.</p>
+            <p class="no-print mt-1 text-xs text-slate-400">Edite, exclua ou adicione opções conforme a turma.</p>
+          </div>
+        </div>
+
+        <div class="space-y-2" id="teacherCommitments"></div>
+        <div class="no-print mt-3 flex justify-end">
+          <button type="button" data-add-commitment="teachers"
+            class="focus-ring inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+            <i data-lucide="plus" class="h-4 w-4"></i>
+            Adicionar opção
+          </button>
+        </div>
+      </article>
+    </section>
+    </div>
+
+    <div class="wizard-step" data-step-title="Combinados" aria-hidden="true">
+    <!-- Convivência, tecnologia e comunicação -->
+    <section class="grid gap-5 lg:grid-cols-3">
+      <article class="print-card rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+        <div class="flex items-center gap-2">
+          <i data-lucide="heart-handshake" class="h-5 w-5 text-brand-blue"></i>
+          <h2 class="font-semibold text-slate-950">Convivência</h2>
+        </div>
+        <div class="mt-4 space-y-3">
+          <label class="block">
+            <span class="text-xs font-medium text-slate-600">Combinado sobre fala, escuta e circulação</span>
+            <textarea data-save id="rule_convivence" rows="4" placeholder="Ex.: solicitar a palavra, preservar momentos de silêncio produtivo..."
+              class="mt-1.5 w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm leading-5"></textarea>
+          </label>
+        </div>
+      </article>
+
+      <article class="print-card rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+        <div class="flex items-center gap-2">
+          <i data-lucide="smartphone" class="h-5 w-5 text-brand-blue"></i>
+          <h2 class="font-semibold text-slate-950">Tecnologia</h2>
+        </div>
+        <div class="mt-4 space-y-3">
+          <label class="block">
+            <span class="text-xs font-medium text-slate-600">Uso pedagógico de celulares e dispositivos</span>
+            <textarea data-save id="rule_technology" rows="4" placeholder="Ex.: utilizar somente quando autorizado para a atividade..."
+              class="mt-1.5 w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm leading-5"></textarea>
+            <p class="mt-3 text-xs leading-5 text-slate-500">
+              Para consultar a legislação e encontrar argumentos para orientar a turma:
+              <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15100.htm" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-blue underline decoration-brand-blue/40 underline-offset-2 hover:text-brand-navy">Lei nº 15.100/2025</a>
+              e
+              <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12385.htm" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-blue underline decoration-brand-blue/40 underline-offset-2 hover:text-brand-navy">Decreto nº 12.385/2025</a>.
+            </p>
+          </label>
+        </div>
+      </article>
+
+      <article class="print-card rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+        <div class="flex items-center gap-2">
+          <i data-lucide="message-circle" class="h-5 w-5 text-brand-blue"></i>
+          <h2 class="font-semibold text-slate-950">Comunicação</h2>
+        </div>
+        <div class="mt-4 space-y-3">
+          <label class="block">
+            <span class="text-xs font-medium text-slate-600">Canal e combinados de contato</span>
+            <textarea data-save id="rule_communication" rows="4" placeholder="Ex.: dúvidas em aula, ambiente virtual, agenda institucional..."
+              class="mt-1.5 w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm leading-5"></textarea>
+          </label>
+        </div>
+      </article>
+    </section>
+    </div>
+
+    <div class="wizard-step" data-step-title="Avaliação" aria-hidden="true">
+    <!-- Avaliação -->
+    <section class="print-card brand-card-accent rounded-2xl border border-slate-200 bg-white p-5 shadow-soft sm:p-6">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div class="flex items-start gap-3">
+          <div class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-slate-100">
+            <i data-lucide="chart-no-axes-column-increasing" class="h-5 w-5 text-brand-teal"></i>
+          </div>
+          <div>
+            <h2 class="font-semibold text-slate-950">Critérios e instrumentos de avaliação</h2>
+            <p class="mt-1 max-w-2xl text-sm leading-6 text-slate-500">
+              Defina os componentes que serão utilizados e seus pesos. A soma pode ser validada automaticamente.
+            </p>
+          </div>
+        </div>
+        <div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-right">
+          <span class="block text-xs font-medium text-slate-500">Total</span>
+          <strong id="weightTotal" class="text-lg font-semibold text-slate-900">0%</strong>
+        </div>
+      </div>
+
+      <div class="mt-5 overflow-x-auto rounded-xl border border-slate-200">
+        <table class="min-w-full text-left text-sm">
+          <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <tr>
+              <th class="px-4 py-3">Componente</th>
+              <th class="px-4 py-3">Descrição / critério</th>
+              <th class="w-28 px-4 py-3">Peso</th>
+              <th class="no-print w-12 px-2 py-3"><span class="sr-only">Remover</span></th>
+            </tr>
+          </thead>
+          <tbody id="assessmentRows" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+
+      <div class="no-print mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <button id="addAssessmentBtn" type="button"
+          class="focus-ring inline-flex w-fit items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+          <i data-lucide="plus" class="h-4 w-4"></i>
+          Adicionar componente
+        </button>
+        <p id="weightHint" class="text-sm text-slate-500">Defina os pesos conforme os critérios da sua escola.</p>
+      </div>
+    </section>
+    </div>
+
+    <div class="wizard-step" data-step-title="Inclusão e personalização" aria-hidden="true">
+    <!-- DUA / apoio -->
+    <section class="print-card brand-card-accent rounded-2xl border border-slate-200 bg-white p-5 shadow-soft sm:p-6">
+      <div class="flex items-start gap-3">
+        <div class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-slate-100">
+          <i data-lucide="accessibility" class="h-5 w-5 text-brand-teal"></i>
+        </div>
+        <div class="flex-1">
+          <h2 class="font-semibold text-slate-950">Acessibilidade, participação e apoio à aprendizagem</h2>
+          <p class="mt-1 text-sm leading-6 text-slate-500">
+            Registre estratégias pedagógicas gerais da turma sem expor diagnósticos ou informações pessoais. Priorize diferentes formas de acesso ao conteúdo, participação e demonstração da aprendizagem.
+          </p>
+
+          <div class="mt-4 grid gap-3 md:grid-cols-3">
+            <label class="block">
+              <span class="text-xs font-medium text-slate-600">Acesso e compreensão</span>
+              <textarea data-save id="dua_access" rows="4" placeholder="Ex.: instruções por escrito e oralmente, exemplos, recursos visuais..."
+                class="mt-1.5 w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm leading-5"></textarea>
+            </label>
+            <label class="block">
+              <span class="text-xs font-medium text-slate-600">Participação e engajamento</span>
+              <textarea data-save id="dua_engagement" rows="4" placeholder="Ex.: escolhas de atividade, trabalho em pares, pausas planejadas..."
+                class="mt-1.5 w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm leading-5"></textarea>
+            </label>
+            <label class="block">
+              <span class="text-xs font-medium text-slate-600">Formas de demonstrar aprendizagem</span>
+              <textarea data-save id="dua_expression" rows="4" placeholder="Ex.: produção escrita, apresentação, resolução prática, portfólio..."
+                class="mt-1.5 w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm leading-5"></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Personalização -->
+    <section class="print-card brand-card-accent mt-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-soft sm:p-6">
+      <div class="flex items-center gap-2">
+        <i data-lucide="pencil-line" class="h-5 w-5 text-brand-blue"></i>
+        <h2 class="font-semibold text-slate-950">Combinados específicos da turma</h2>
+      </div>
+      <p class="mt-1 text-sm text-slate-500">Use este espaço para decisões construídas coletivamente ou regras próprias do contexto da turma.</p>
+      <textarea data-save id="custom_rules" rows="6"
+        placeholder="Ex.: organização dos grupos, uso do espaço, entregas, rotina de entrada e saída, materiais compartilhados..."
+        class="mt-4 w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm leading-6"></textarea>
+    </section>
+    </div>
+
+    <div class="wizard-step" data-step-title="Revisão e assinatura" aria-hidden="true">
+    <!-- Revisão e vigência -->
+    <section class="print-card grid gap-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-soft sm:p-6 md:grid-cols-2">
+      <div>
+        <div class="flex items-center gap-2">
+          <i data-lucide="calendar-range" class="h-5 w-5 text-brand-blue"></i>
+          <h2 class="font-semibold text-slate-950">Vigência e revisão</h2>
+        </div>
+        <div class="mt-4 grid grid-cols-2 gap-3">
+          <label class="block">
+            <span class="text-xs font-medium text-slate-600">Data de início</span>
+            <input data-save id="startDate" type="date"
+              class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm" />
+          </label>
+          <label class="block">
+            <span class="text-xs font-medium text-slate-600">Revisão prevista</span>
+            <input data-save id="reviewDate" type="date"
+              class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm" />
+          </label>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center gap-2">
+          <i data-lucide="notebook-tabs" class="h-5 w-5 text-brand-blue"></i>
+          <h2 class="font-semibold text-slate-950">Observações</h2>
+        </div>
+        <textarea data-save id="notes" rows="4" placeholder="Observações complementares..."
+          class="mt-4 w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm leading-5"></textarea>
+      </div>
+    </section>
+
+    <!-- Termo -->
+    <section class="print-card mt-5 rounded-2xl border border-slate-300 bg-white p-5 shadow-soft sm:p-6">
+      <h2 class="font-semibold text-slate-950">Termo de compromisso</h2>
+      <p class="mt-2 text-sm leading-6 text-slate-600">
+        Ao adotar este contrato, professor(a) e estudantes reconhecem que o ambiente de aprendizagem é uma construção coletiva. Os combinados definidos acima serão aplicados com coerência, respeito e possibilidade de revisão pedagógica quando necessário.
+      </p>
+
+      <div class="mt-10 grid gap-8 sm:grid-cols-3">
+        <div>
+          <div class="border-t border-slate-400 pt-2 text-center text-xs text-slate-600">Professor(a)</div>
+        </div>
+        <div>
+          <div class="border-t border-slate-400 pt-2 text-center text-xs text-slate-600">Representante da turma / estudante</div>
+        </div>
+        <div>
+          <div class="border-t border-slate-400 pt-2 text-center text-xs text-slate-600">Data</div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <nav class="no-print mt-6 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-soft sm:flex-row sm:items-center sm:justify-between"
+      aria-label="Navegação entre as etapas do formulário">
+      <button id="wizardPrevBtn" type="button" disabled
+        class="focus-ring inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto">
+        <i data-lucide="arrow-left" class="h-4 w-4"></i>
+        Voltar
+      </button>
+      <p class="flex items-center justify-center gap-2 text-center text-xs text-slate-500">
+        <i data-lucide="save" class="h-4 w-4 text-brand-teal"></i>
+        O preenchimento é salvo automaticamente neste navegador.
+      </p>
+      <button id="wizardNextBtn" type="button"
+        class="focus-ring inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-navy px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-blue disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
+        <span id="wizardNextLabel">Continuar</span>
+        <i data-lucide="arrow-right" class="h-4 w-4"></i>
+      </button>
+    </nav>
+
+    <footer class="mt-6 border-t border-brand-line py-4 text-center text-xs font-medium uppercase tracking-[0.12em] text-slate-500">
+      Formação Docente - Modelo de Contrato Pedagógico
+    </footer>
+
+  </main>
+
+  <div id="storageConsentModal" class="no-print fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/55 p-4" role="dialog" aria-modal="true" aria-labelledby="storageConsentTitle">
+    <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl sm:p-7">
+      <div class="flex items-start gap-3">
+        <div class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-ice text-brand-blue">
+          <i data-lucide="database" class="h-5 w-5"></i>
+        </div>
+        <div>
+          <h2 id="storageConsentTitle" class="text-lg font-semibold text-slate-950">Salvar seus contratos neste navegador?</h2>
+          <p class="mt-2 text-sm leading-6 text-slate-600">
+            Com sua permissão, os dados serão gravados apenas no armazenamento local deste navegador. Assim, você poderá retomar o contrato atual e reabrir contratos salvos depois.
+          </p>
+          <p class="mt-2 text-xs leading-5 text-slate-500">Os dados não são enviados para um servidor. Limpar os dados do navegador pode apagá-los.</p>
+        </div>
+      </div>
+      <div class="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+        <button id="storageConsentDecline" type="button"
+          class="focus-ring rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Continuar sem salvar</button>
+        <button id="storageConsentAllow" type="button"
+          class="focus-ring rounded-lg bg-brand-navy px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-blue">Permitir salvamento local</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="contractsModal" class="no-print fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/55 p-4" role="dialog" aria-modal="true" aria-labelledby="contractsModalTitle">
+    <div class="flex max-h-[85vh] w-full max-w-2xl flex-col rounded-2xl bg-white shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-200 p-5 sm:p-6">
+        <div>
+          <h2 id="contractsModalTitle" class="text-lg font-semibold text-slate-950">Meus contratos</h2>
+          <p class="mt-1 text-sm text-slate-500">Abra um contrato salvo neste navegador ou comece um novo.</p>
+        </div>
+        <button id="contractsModalClose" type="button" class="focus-ring rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="Fechar">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <div id="contractsList" class="min-h-28 overflow-y-auto p-5 sm:p-6"></div>
+      <div class="flex justify-end border-t border-slate-200 p-5 sm:p-6">
+        <button id="newContractBtn" type="button" class="focus-ring inline-flex items-center gap-2 rounded-lg bg-brand-navy px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-blue">
+          <i data-lucide="file-plus-2" class="h-4 w-4"></i>
+          Novo contrato
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirmationModal" class="no-print fixed inset-0 z-[70] hidden items-center justify-center bg-slate-950/55 p-4" role="dialog" aria-modal="true" aria-labelledby="confirmationTitle">
+    <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+      <div class="flex items-start gap-3">
+        <div id="confirmationIcon" class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-amber-50 text-amber-600">
+          <i data-lucide="circle-alert" class="h-5 w-5"></i>
+        </div>
+        <div>
+          <h2 id="confirmationTitle" class="text-lg font-semibold text-slate-950">Confirmar ação</h2>
+          <p id="confirmationMessage" class="mt-2 text-sm leading-6 text-slate-600"></p>
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end gap-2">
+        <button id="confirmationCancel" type="button" class="focus-ring rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Cancelar</button>
+        <button id="confirmationProceed" type="button" class="focus-ring rounded-lg bg-brand-navy px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-blue">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="no-print pointer-events-none fixed bottom-4 left-1/2 z-50 hidden -translate-x-1/2 rounded-lg bg-slate-950 px-4 py-2 text-sm font-medium text-white shadow-lg"></div>
+
+  <template id="assessmentTemplate">
+    <tr>
+      <td class="px-3 py-3 align-top">
+        <input type="text" data-field="name" placeholder="Ex.: Avaliações"
+          class="w-full min-w-40 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+      </td>
+      <td class="px-3 py-3 align-top">
+        <input type="text" data-field="description" placeholder="Ex.: atividades individuais, provas, produção..."
+          class="w-full min-w-64 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+      </td>
+      <td class="px-3 py-3 align-top">
+        <div class="relative">
+          <input type="number" data-field="weight" min="0" max="100" step="1" placeholder="0"
+            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 pr-7 text-sm">
+          <span class="pointer-events-none absolute right-3 top-2.5 text-sm text-slate-400">%</span>
+        </div>
+      </td>
+      <td class="no-print px-2 py-3 align-top">
+        <button type="button" data-remove class="focus-ring rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700" title="Remover componente">
+          <i data-lucide="trash-2" class="h-4 w-4"></i>
+        </button>
+      </td>
+    </tr>
+  </template>
+
+  <template id="commitmentTemplate">
+    <div data-commitment-row class="check-row flex gap-3 rounded-xl border border-slate-200 p-3.5 transition">
+      <input data-commitment-check type="checkbox" class="mt-1 h-4 w-4 shrink-0" />
+      <div class="min-w-0 flex-1 space-y-2">
+        <input data-commitment-title type="text" aria-label="Título do compromisso" placeholder="Título do compromisso"
+          class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400" />
+        <textarea data-commitment-description rows="2" aria-label="Descrição do compromisso" placeholder="Descreva este compromisso..."
+          class="min-h-[3rem] w-full resize-none overflow-hidden rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm leading-5 text-slate-600 placeholder:text-slate-400"></textarea>
+      </div>
+      <button type="button" data-remove-commitment
+        class="no-print focus-ring h-fit rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-red-700" title="Excluir opção">
+        <i data-lucide="trash-2" class="h-4 w-4"></i>
+      </button>
+    </div>
+  </template>
+
+  <script>
+    const STORAGE_KEY = 'contrato-pedagogico-v2';
+    const WIZARD_STORAGE_KEY = STORAGE_KEY + ':wizard';
+    const CONSENT_STORAGE_KEY = STORAGE_KEY + ':storage-consent';
+    const CONTRACTS_STORAGE_KEY = STORAGE_KEY + ':contracts';
+    const CURRENT_CONTRACT_KEY = STORAGE_KEY + ':current-contract';
+    let storageAllowed = false;
+    let pendingConfirmation = null;
+    const DEFAULT_ASSESSMENTS = [
+      { name: 'Avaliações', description: 'Instrumentos individuais ou coletivos definidos pelo(a) professor(a)', weight: '' },
+      { name: 'Atividades', description: 'Exercícios, produções, registros ou tarefas', weight: '' },
+      { name: 'Projetos / trabalhos', description: 'Investigações, projetos, seminários ou produções aplicadas', weight: '' },
+      { name: 'Processo e participação', description: 'Acompanhamento do percurso, participação e devolutivas', weight: '' }
+    ];
+    const DEFAULT_COMMITMENTS = {
+      students: [
+        { id: 'st_respect', title: 'Respeito e convivência', description: 'Ouvir, respeitar turnos de fala, opiniões, diferenças e o direito de todos aprenderem.' },
+        { id: 'st_participate', title: 'Participação ativa', description: 'Perguntar, argumentar, colaborar e realizar tentativas antes de desistir de uma atividade.' },
+        { id: 'st_focus', title: 'Foco e uso do tempo', description: 'Manter atenção nos momentos de explicação, prática individual, trabalho em grupo e devolutiva.' },
+        { id: 'st_material', title: 'Organização e materiais', description: 'Trazer, preservar e utilizar os recursos necessários para as atividades da aula.' },
+        { id: 'st_deadlines', title: 'Prazos e comunicação', description: 'Cumprir prazos e comunicar dificuldades com antecedência sempre que possível.' },
+        { id: 'st_integrity', title: 'Integridade acadêmica', description: 'Produzir atividades com autoria, citar fontes e respeitar os critérios de colaboração definidos pelo professor.' }
+      ],
+      teachers: [
+        { id: 'tc_clarity', title: 'Objetivos e critérios claros', description: 'Explicar o que será aprendido, como o progresso será acompanhado e quais critérios serão utilizados.' },
+        { id: 'tc_access', title: 'Múltiplas formas de aprender', description: 'Variar estratégias, exemplos, recursos e formas de participação, considerando as necessidades da turma.' },
+        { id: 'tc_feedback', title: 'Feedback formativo', description: 'Oferecer devolutivas que indiquem avanços, pontos de atenção e próximos passos para melhorar.' },
+        { id: 'tc_respect', title: 'Respeito, escuta e equidade', description: 'Manter tratamento respeitoso, escuta qualificada e decisões pedagógicas coerentes e transparentes.' },
+        { id: 'tc_support', title: 'Apoio e recuperação', description: 'Criar oportunidades de retomada, recuperação contínua e apoio quando forem identificadas dificuldades.' },
+        { id: 'tc_relevance', title: 'Sentido e contextualização', description: 'Relacionar o conteúdo a situações, problemas, repertórios e aplicações relevantes sempre que pertinente.' }
+      ]
+    };
+
+    const state = {
+      assessments: [],
+      commitments: { students: [], teachers: [] },
+      currentStep: 0,
+      wizardCompleted: false
+    };
+
+    const $ = (selector, scope = document) => scope.querySelector(selector);
+    const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+    const wizardSteps = $$('.wizard-step');
+
+    function toast(message) {
+      const el = $('#toast');
+      el.textContent = message;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 1800);
+    }
+
+    function parseStoredJson(key, fallback = null) {
+      try {
+        return JSON.parse(localStorage.getItem(key) || 'null') ?? fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function getCurrentContractId() {
+      let id = localStorage.getItem(CURRENT_CONTRACT_KEY);
+      if (!id) {
+        id = `contract_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        localStorage.setItem(CURRENT_CONTRACT_KEY, id);
+      }
+      return id;
+    }
+
+    function getContractTitle(data) {
+      const school = String(data?.fields?.school || '').trim();
+      const teacher = String(data?.fields?.teacher || '').trim();
+      return [school, teacher].filter(Boolean).join(' · ') || 'Contrato sem título';
+    }
+
+    function archiveCurrentContract(data) {
+      if (!storageAllowed) return;
+      const id = getCurrentContractId();
+      const contracts = parseStoredJson(CONTRACTS_STORAGE_KEY, []);
+      const record = {
+        id,
+        title: getContractTitle(data),
+        updatedAt: Date.now(),
+        data
+      };
+      const savedContracts = Array.isArray(contracts) ? contracts : [];
+      const next = [record, ...savedContracts.filter(item => item?.id !== id)];
+      localStorage.setItem(CONTRACTS_STORAGE_KEY, JSON.stringify(next));
+    }
+
+    function readContracts() {
+      const contracts = storageAllowed ? parseStoredJson(CONTRACTS_STORAGE_KEY, []) : [];
+      return Array.isArray(contracts) ? contracts : [];
+    }
+
+    function saveWizard() {
+      if (!storageAllowed) return;
+      localStorage.setItem(WIZARD_STORAGE_KEY, JSON.stringify({
+        currentStep: state.currentStep,
+        completed: state.wizardCompleted
+      }));
+      save();
+    }
+
+    function updateWizard() {
+      if (!wizardSteps.length) return;
+
+      const total = wizardSteps.length;
+      const stepNumber = state.currentStep + 1;
+      const percentage = Math.round((stepNumber / total) * 100);
+      const remaining = total - stepNumber;
+      const activeStep = wizardSteps[state.currentStep];
+      const completed = state.wizardCompleted && state.currentStep === total - 1;
+
+      wizardSteps.forEach((step, index) => {
+        const isActive = index === state.currentStep;
+        step.classList.toggle('is-active', isActive);
+        step.setAttribute('aria-hidden', String(!isActive));
+      });
+
+      $('#wizardStepIndicator').textContent = `Etapa ${stepNumber} de ${total}`;
+      $('#wizardStepTitle').textContent = activeStep.dataset.stepTitle || `Etapa ${stepNumber}`;
+      $('#wizardPercent').textContent = `${percentage}% do percurso`;
+      $('#wizardRemaining').textContent = completed
+        ? 'Todas as etapas foram concluídas.'
+        : remaining === 0
+          ? 'Última etapa'
+          : `Falta${remaining === 1 ? '' : 'm'} ${remaining} etapa${remaining === 1 ? '' : 's'}`;
+
+      const progressBar = $('#wizardProgressBar');
+      progressBar.setAttribute('aria-valuenow', String(percentage));
+      progressBar.setAttribute('aria-valuetext', `Etapa ${stepNumber} de ${total}, ${percentage}% do percurso`);
+      $('#wizardProgressFill').style.width = `${percentage}%`;
+
+      $('#wizardPrevBtn').disabled = state.currentStep === 0;
+      $('#wizardNextBtn').disabled = completed;
+      $('#wizardNextLabel').textContent = completed
+        ? 'Concluído'
+        : state.currentStep === total - 1
+          ? 'Concluir'
+          : 'Continuar';
+    }
+
+    function showWizardStep(index, options = {}) {
+      if (!wizardSteps.length) return;
+
+      const { persist = true, scroll = true, focus = true } = options;
+      const parsedIndex = Number(index);
+      const safeIndex = Number.isFinite(parsedIndex)
+        ? Math.min(Math.max(Math.trunc(parsedIndex), 0), wizardSteps.length - 1)
+        : 0;
+
+      state.currentStep = safeIndex;
+      if (safeIndex !== wizardSteps.length - 1) state.wizardCompleted = false;
+      updateWizard();
+
+      if (persist) saveWizard();
+      if (scroll) {
+        const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        $('#wizardProgress').scrollIntoView({ behavior, block: 'start' });
+      }
+      if (focus) {
+        requestAnimationFrame(() => $('#wizardStepTitle').focus({ preventScroll: true }));
+      }
+      requestAnimationFrame(() => {
+        $$('[data-commitment-description]').forEach(autoResizeTextarea);
+      });
+    }
+
+    function loadWizard() {
+      const data = storageAllowed
+        ? parseStoredJson(STORAGE_KEY, {})?.wizard || parseStoredJson(WIZARD_STORAGE_KEY, {})
+        : {};
+
+      const savedStep = Number(data?.currentStep);
+      state.currentStep = Number.isInteger(savedStep)
+        ? Math.min(Math.max(savedStep, 0), Math.max(wizardSteps.length - 1, 0))
+        : 0;
+      state.wizardCompleted = Boolean(data?.completed) && state.currentStep === wizardSteps.length - 1;
+      showWizardStep(state.currentStep, { persist: false, scroll: false, focus: false });
+    }
+
+    function normalizeCommitments(list, fallback, legacyFields = {}) {
+      const source = Array.isArray(list)
+        ? list
+        : structuredClone(fallback).map(item => ({ ...item, checked: Boolean(legacyFields[item.id]) }));
+
+      return source.map((item, index) => ({
+        id: String(item.id || `custom_${Date.now()}_${index}`),
+        title: String(item.title ?? ''),
+        description: String(item.description ?? ''),
+        checked: Boolean(item.checked)
+      }));
+    }
+
+    function autoResizeTextarea(textarea) {
+      textarea.style.height = 'auto';
+      if (textarea.scrollHeight > 0) textarea.style.height = `${textarea.scrollHeight}px`;
+      else textarea.style.removeProperty('height');
+    }
+
+    function renderCommitments() {
+      const template = $('#commitmentTemplate');
+
+      ['students', 'teachers'].forEach(group => {
+        const container = $(`#${group === 'students' ? 'student' : 'teacher'}Commitments`);
+        container.innerHTML = '';
+
+        state.commitments[group].forEach((item, index) => {
+          const node = template.content.cloneNode(true);
+          const row = node.querySelector('[data-commitment-row]');
+          const check = row.querySelector('[data-commitment-check]');
+          const title = row.querySelector('[data-commitment-title]');
+          const description = row.querySelector('[data-commitment-description]');
+
+          check.id = `commitment_${group}_${index}`;
+          check.checked = item.checked;
+          check.setAttribute('aria-label', `Marcar ${item.title || 'compromisso'}`);
+          title.value = item.title;
+          description.value = item.description;
+          autoResizeTextarea(description);
+
+          check.addEventListener('change', () => {
+            item.checked = check.checked;
+            save();
+          });
+          title.addEventListener('input', () => {
+            item.title = title.value;
+            check.setAttribute('aria-label', `Marcar ${item.title || 'compromisso'}`);
+            save();
+          });
+          description.addEventListener('input', () => {
+            item.description = description.value;
+            autoResizeTextarea(description);
+            save();
+          });
+          row.querySelector('[data-remove-commitment]').addEventListener('click', () => {
+            state.commitments[group].splice(index, 1);
+            renderCommitments();
+            save();
+          });
+
+          container.appendChild(node);
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    window.addEventListener('resize', () => {
+      $$('[data-commitment-description]').forEach(autoResizeTextarea);
+    });
+
+    function addCommitment(group) {
+      state.commitments[group].push({
+        id: `custom_${group}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        title: '',
+        description: '',
+        checked: false
+      });
+      renderCommitments();
+      save();
+      setTimeout(() => {
+        const rows = $$(`#${group === 'students' ? 'student' : 'teacher'}Commitments [data-commitment-row]`);
+        rows.at(-1)?.querySelector('[data-commitment-title]')?.focus();
+      }, 0);
+    }
+
+    function toggleModal(id, open) {
+      const modal = $(`#${id}`);
+      modal.classList.toggle('hidden', !open);
+      modal.classList.toggle('flex', open);
+      modal.setAttribute('aria-hidden', String(!open));
+    }
+
+    function requestConfirmation({ title, message, confirmLabel, danger = false, onConfirm }) {
+      pendingConfirmation = onConfirm;
+      $('#confirmationTitle').textContent = title;
+      $('#confirmationMessage').textContent = message;
+      $('#confirmationProceed').textContent = confirmLabel;
+      $('#confirmationProceed').className = danger
+        ? 'focus-ring rounded-lg bg-red-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-800'
+        : 'focus-ring rounded-lg bg-brand-navy px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-blue';
+      $('#confirmationIcon').className = danger
+        ? 'grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-red-50 text-red-700'
+        : 'grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-amber-50 text-amber-600';
+      toggleModal('confirmationModal', true);
+      $('#confirmationCancel').focus();
+    }
+
+    function closeConfirmation() {
+      pendingConfirmation = null;
+      toggleModal('confirmationModal', false);
+    }
+
+    function updateStorageControls() {
+      const contractsButton = $('#contractsBtn');
+      contractsButton.disabled = !storageAllowed;
+      contractsButton.classList.toggle('hidden', !storageAllowed);
+      contractsButton.setAttribute('aria-hidden', String(!storageAllowed));
+    }
+
+    function renderContractsList() {
+      const container = $('#contractsList');
+      container.innerHTML = '';
+      const contracts = readContracts().sort((a, b) => Number(b.updatedAt || 0) - Number(a.updatedAt || 0));
+
+      if (!contracts.length) {
+        const empty = document.createElement('p');
+        empty.className = 'py-8 text-center text-sm text-slate-500';
+        empty.textContent = 'Nenhum contrato salvo ainda. Preencha os dados para ele aparecer aqui.';
+        container.appendChild(empty);
+        return;
+      }
+
+      contracts.forEach(contract => {
+        const row = document.createElement('div');
+        row.className = 'flex flex-col gap-3 rounded-xl border border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between';
+
+        const details = document.createElement('div');
+        details.className = 'min-w-0';
+        const title = document.createElement('p');
+        title.className = 'truncate text-sm font-semibold text-slate-900';
+        title.textContent = contract.title || 'Contrato sem título';
+        const date = document.createElement('p');
+        date.className = 'mt-1 text-xs text-slate-500';
+        date.textContent = contract.updatedAt
+          ? `Atualizado em ${new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(contract.updatedAt))}`
+          : 'Data não informada';
+        details.append(title, date);
+
+        const actions = document.createElement('div');
+        actions.className = 'flex shrink-0 items-center gap-2';
+
+        const openButton = document.createElement('button');
+        openButton.type = 'button';
+        openButton.className = 'focus-ring inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50';
+        openButton.textContent = 'Abrir';
+        openButton.addEventListener('click', () => openContract(contract.id));
+
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.className = 'focus-ring inline-flex items-center justify-center gap-2 rounded-lg border border-red-200 bg-white px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-50';
+        deleteButton.textContent = 'Excluir';
+        deleteButton.addEventListener('click', () => deleteContract(contract.id));
+
+        actions.append(openButton, deleteButton);
+        row.append(details, actions);
+        container.appendChild(row);
+      });
+    }
+
+    function openContractsModal() {
+      if (!storageAllowed) return;
+      renderContractsList();
+      toggleModal('contractsModal', true);
+      $('#contractsModalClose').focus();
+    }
+
+    function openContract(id) {
+      const contract = readContracts().find(item => item?.id === id);
+      if (!contract?.data) return;
+
+      localStorage.setItem(CURRENT_CONTRACT_KEY, id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(contract.data));
+      if (contract.data.logo) localStorage.setItem(STORAGE_KEY + ':logo', contract.data.logo);
+      else localStorage.removeItem(STORAGE_KEY + ':logo');
+      if (contract.data.wizard) localStorage.setItem(WIZARD_STORAGE_KEY, JSON.stringify(contract.data.wizard));
+      else localStorage.removeItem(WIZARD_STORAGE_KEY);
+      location.reload();
+    }
+
+    function deleteContract(id) {
+      if (!storageAllowed) return;
+      const contract = readContracts().find(item => item?.id === id);
+      if (!contract) return;
+
+      requestConfirmation({
+        title: 'Excluir contrato?',
+        message: `“${contract.title || 'Contrato sem título'}” será removido e não poderá ser recuperado.`,
+        confirmLabel: 'Excluir contrato',
+        danger: true,
+        onConfirm: () => {
+          const remaining = readContracts().filter(item => item?.id !== id);
+          localStorage.setItem(CONTRACTS_STORAGE_KEY, JSON.stringify(remaining));
+
+          if (id === localStorage.getItem(CURRENT_CONTRACT_KEY)) {
+            localStorage.removeItem(STORAGE_KEY);
+            localStorage.removeItem(STORAGE_KEY + ':logo');
+            localStorage.removeItem(WIZARD_STORAGE_KEY);
+            localStorage.setItem(CURRENT_CONTRACT_KEY, `contract_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`);
+            location.reload();
+            return;
+          }
+
+          renderContractsList();
+          toast('Contrato excluído.');
+        }
+      });
+    }
+
+    function startNewContract() {
+      if (!storageAllowed) return;
+      requestConfirmation({
+        title: 'Começar novo contrato?',
+        message: 'O contrato atual continuará disponível em “Meus contratos”.',
+        confirmLabel: 'Criar novo contrato',
+        onConfirm: () => {
+          save();
+          localStorage.setItem(CURRENT_CONTRACT_KEY, `contract_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`);
+          localStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(STORAGE_KEY + ':logo');
+          localStorage.removeItem(WIZARD_STORAGE_KEY);
+          location.reload();
+        }
+      });
+    }
+
+    function initializeStorage() {
+      try { storageAllowed = localStorage.getItem(CONSENT_STORAGE_KEY) === 'granted'; } catch (_) { storageAllowed = false; }
+
+      load();
+      loadWizard();
+      lucide.createIcons();
+      updateStorageControls();
+
+      if (storageAllowed) {
+        const currentData = parseStoredJson(STORAGE_KEY, null);
+        if (currentData) archiveCurrentContract(currentData);
+      } else {
+        toggleModal('storageConsentModal', true);
+        $('#storageConsentAllow').focus();
+      }
+    }
+
+    function save() {
+      if (!storageAllowed) return;
+      const fields = {};
+      $$('[data-save]').forEach(el => {
+        fields[el.id] = el.type === 'checkbox' ? el.checked : el.value;
+      });
+
+      const data = {
+        fields,
+        assessments: state.assessments,
+        commitments: state.commitments,
+        wizard: {
+          currentStep: state.currentStep,
+          completed: state.wizardCompleted
+        },
+        logo: localStorage.getItem(STORAGE_KEY + ':logo') || ''
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      archiveCurrentContract(data);
+    }
+
+    function load() {
+      const data = storageAllowed ? parseStoredJson(STORAGE_KEY, null) : null;
+
+      if (data?.fields) {
+        Object.entries(data.fields).forEach(([id, value]) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (el.type === 'checkbox') el.checked = Boolean(value);
+          else el.value = value ?? '';
+        });
+      }
+
+      if (!$('#year').value) $('#year').value = String(new Date().getFullYear());
+
+      state.assessments = Array.isArray(data?.assessments) && data.assessments.length
+        ? data.assessments
+        : structuredClone(DEFAULT_ASSESSMENTS);
+
+      state.commitments = {
+        students: normalizeCommitments(data?.commitments?.students, DEFAULT_COMMITMENTS.students, data?.fields),
+        teachers: normalizeCommitments(data?.commitments?.teachers, DEFAULT_COMMITMENTS.teachers, data?.fields)
+      };
+      renderCommitments();
+
+      const logo = storageAllowed
+        ? localStorage.getItem(STORAGE_KEY + ':logo') || data?.logo || ''
+        : '';
+      if (logo) setLogo(logo, false);
+
+      renderAssessments();
+    }
+
+    function setLogo(src, persist = true) {
+      const preview = $('#logoPreview');
+      const print = $('#logoPrint');
+      const icon = $('#logoIcon');
+
+      preview.src = src;
+      print.src = src;
+      preview.classList.remove('hidden');
+      icon.classList.add('hidden');
+
+      if (persist && storageAllowed) {
+        localStorage.setItem(STORAGE_KEY + ':logo', src);
+        save();
+      }
+    }
+
+    function renderAssessments() {
+      const tbody = $('#assessmentRows');
+      const template = $('#assessmentTemplate');
+      tbody.innerHTML = '';
+
+      state.assessments.forEach((item, index) => {
+        const node = template.content.cloneNode(true);
+        const row = node.querySelector('tr');
+        const inputs = $$('[data-field]', row);
+
+        inputs.forEach(input => {
+          const field = input.dataset.field;
+          input.value = item[field] ?? '';
+          input.addEventListener('input', () => {
+            state.assessments[index][field] = input.value;
+            updateWeight();
+            save();
+          });
+        });
+
+        $('[data-remove]', row).addEventListener('click', () => {
+          state.assessments.splice(index, 1);
+          renderAssessments();
+          save();
+        });
+
+        tbody.appendChild(node);
+      });
+
+      lucide.createIcons();
+      updateWeight();
+    }
+
+    function updateWeight() {
+      const total = state.assessments.reduce((sum, item) => sum + (Number(item.weight) || 0), 0);
+      const totalEl = $('#weightTotal');
+      const hint = $('#weightHint');
+
+      totalEl.textContent = `${total}%`;
+      totalEl.className = 'text-lg font-semibold ' + (
+        total === 100 ? 'text-emerald-700' :
+        total > 100 ? 'text-red-700' :
+        'text-slate-900'
+      );
+
+      if (total === 100) {
+        hint.textContent = 'Distribuição concluída: 100%.';
+        hint.className = 'text-sm font-medium text-emerald-700';
+      } else if (total > 100) {
+        hint.textContent = `A soma excede 100% em ${total - 100} ponto(s) percentual(is).`;
+        hint.className = 'text-sm font-medium text-red-700';
+      } else {
+        hint.textContent = `Faltam ${100 - total} ponto(s) percentual(is) para 100%.`;
+        hint.className = 'text-sm text-slate-500';
+      }
+    }
+
+    $('#addAssessmentBtn').addEventListener('click', () => {
+      state.assessments.push({ name: '', description: '', weight: '' });
+      renderAssessments();
+      save();
+      setTimeout(() => {
+        const rows = $$('#assessmentRows tr');
+        rows.at(-1)?.querySelector('input')?.focus();
+      }, 0);
+    });
+
+    $$('[data-add-commitment]').forEach(button => {
+      button.addEventListener('click', () => addCommitment(button.dataset.addCommitment));
+    });
+
+    $('#logoInput').addEventListener('change', (event) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        toast('Selecione uma imagem válida.');
+        return;
+      }
+      if (file.size > 2 * 1024 * 1024) {
+        toast('Use uma imagem de até 2 MB.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => setLogo(reader.result);
+      reader.readAsDataURL(file);
+    });
+
+    $$('[data-save]').forEach(el => {
+      const eventName = el.type === 'checkbox' ? 'change' : 'input';
+      el.addEventListener(eventName, save);
+    });
+
+    $('#printBtn').addEventListener('click', () => window.print());
+
+    $('#contractsBtn').addEventListener('click', openContractsModal);
+    $('#contractsModalClose').addEventListener('click', () => toggleModal('contractsModal', false));
+    $('#newContractBtn').addEventListener('click', startNewContract);
+    $('#confirmationCancel').addEventListener('click', closeConfirmation);
+    $('#confirmationProceed').addEventListener('click', () => {
+      const action = pendingConfirmation;
+      closeConfirmation();
+      action?.();
+    });
+
+    $('#storageConsentAllow').addEventListener('click', () => {
+      try { localStorage.setItem(CONSENT_STORAGE_KEY, 'granted'); } catch (_) {
+        toast('Não foi possível habilitar o armazenamento local neste navegador.');
+        return;
+      }
+      storageAllowed = true;
+      load();
+      loadWizard();
+      lucide.createIcons();
+      updateStorageControls();
+      const currentData = parseStoredJson(STORAGE_KEY, null);
+      if (currentData) archiveCurrentContract(currentData);
+      toggleModal('storageConsentModal', false);
+      toast('Salvamento local ativado.');
+    });
+
+    $('#storageConsentDecline').addEventListener('click', () => {
+      toggleModal('storageConsentModal', false);
+      toast('Continuando sem salvar os dados neste navegador.');
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      if (!$('#confirmationModal').classList.contains('hidden')) closeConfirmation();
+      else toggleModal('contractsModal', false);
+    });
+
+    $('#wizardPrevBtn').addEventListener('click', () => {
+      state.wizardCompleted = false;
+      showWizardStep(state.currentStep - 1);
+    });
+
+    $('#wizardNextBtn').addEventListener('click', () => {
+      if (state.currentStep < wizardSteps.length - 1) {
+        showWizardStep(state.currentStep + 1);
+        return;
+      }
+
+      state.wizardCompleted = true;
+      updateWizard();
+      saveWizard();
+      toast('Preenchimento concluído e salvo neste navegador.');
+    });
+
+    $('#resetBtn').addEventListener('click', () => {
+      requestConfirmation({
+        title: 'Limpar contrato?',
+        message: 'Todos os campos deste contrato serão apagados e o modelo padrão será restaurado.',
+        confirmLabel: 'Limpar contrato',
+        danger: true,
+        onConfirm: () => {
+          if (!storageAllowed) {
+            location.reload();
+            return;
+          }
+          localStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(STORAGE_KEY + ':logo');
+          localStorage.removeItem(WIZARD_STORAGE_KEY);
+          location.reload();
+        }
+      });
+    });
+
+    initializeStorage();
+  </script>
+</body>
+</html>
